@@ -1,0 +1,373 @@
+{
+  "metadata": {
+    "project": "B7 University Academic Registry & Curriculum Regulation NLP Advisor",
+    "institution_context": "Karatina University",
+    "note": "Demonstration knowledge base. Replace illustrative policy thresholds and clause labels with verified clauses from the current university handbook before official use."
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "topic": "prerequisite",
+      "if": {
+        "intent": "registration",
+        "hasCourse": true,
+        "missingPrerequisite": true
+      },
+      "then": {
+        "status": "NOT_ELIGIBLE",
+        "message": "You appear to be missing a prerequisite for this unit."
+      },
+      "cf": 0.95,
+      "clause": "Demo rule R01 \u2014 prerequisite check"
+    },
+    {
+      "id": "R02",
+      "topic": "prerequisite",
+      "if": {
+        "intent": "registration",
+        "hasCourse": true,
+        "missingPrerequisite": false
+      },
+      "then": {
+        "status": "ELIGIBLE_CHECK",
+        "message": "No missing prerequisite was identified from the supplied information. Confirm other registration conditions."
+      },
+      "cf": 0.85,
+      "clause": "Demo rule R02 \u2014 prerequisite check"
+    },
+    {
+      "id": "R03",
+      "topic": "registration",
+      "if": {
+        "intent": "registration",
+        "hasCourse": true,
+        "hasSemester": true
+      },
+      "then": {
+        "status": "REVIEW_TIMETABLE",
+        "message": "Check that the unit is offered in the stated semester and that registration is open."
+      },
+      "cf": 0.88,
+      "clause": "Demo rule R03 \u2014 registration period"
+    },
+    {
+      "id": "R04",
+      "topic": "registration",
+      "if": {
+        "intent": "registration",
+        "hasCourse": false
+      },
+      "then": {
+        "status": "NEED_INFO",
+        "message": "Please provide the unit code, for example COM 316."
+      },
+      "cf": 0.99,
+      "clause": "Demo rule R04 \u2014 unit identification"
+    },
+    {
+      "id": "R05",
+      "topic": "examination",
+      "if": {
+        "intent": "special_exam",
+        "hasReason": true
+      },
+      "then": {
+        "status": "REVIEW_APPLICATION",
+        "message": "A reason was detected. Submit supporting evidence and confirm eligibility with the Registry."
+      },
+      "cf": 0.82,
+      "clause": "Demo rule R05 \u2014 special examination application"
+    },
+    {
+      "id": "R06",
+      "topic": "examination",
+      "if": {
+        "intent": "special_exam",
+        "hasReason": false
+      },
+      "then": {
+        "status": "NEED_INFO",
+        "message": "Please state why you missed the examination; supporting evidence may be required."
+      },
+      "cf": 0.93,
+      "clause": "Demo rule R06 \u2014 special examination information"
+    },
+    {
+      "id": "R07",
+      "topic": "examination",
+      "if": {
+        "intent": "supplementary"
+      },
+      "then": {
+        "status": "CONTACT_REGISTRY",
+        "message": "Supplementary examination eligibility and fees must be confirmed against the current examination regulations."
+      },
+      "cf": 0.9,
+      "clause": "Demo rule R07 \u2014 supplementary examination"
+    },
+    {
+      "id": "R08",
+      "topic": "examination",
+      "if": {
+        "intent": "retake"
+      },
+      "then": {
+        "status": "REVIEW_RESULT",
+        "message": "Check your official result slip and the current retake rules with your department."
+      },
+      "cf": 0.9,
+      "clause": "Demo rule R08 \u2014 retake examination"
+    },
+    {
+      "id": "R09",
+      "topic": "examination",
+      "if": {
+        "intent": "special_exam",
+        "hasFailedMark": true
+      },
+      "then": {
+        "status": "POLICY_CONFLICT",
+        "message": "A missed examination and a failed attempt may follow different procedures. The Registry must determine whether this is a special exam or a retake."
+      },
+      "cf": 0.96,
+      "clause": "Demo rule R09 \u2014 special exam versus retake conflict"
+    },
+    {
+      "id": "R10",
+      "topic": "examination",
+      "if": {
+        "intent": "retake",
+        "hasFailedMark": true
+      },
+      "then": {
+        "status": "RETAKE_REVIEW",
+        "message": "A failed mark was detected. Ask your department to confirm the applicable retake procedure."
+      },
+      "cf": 0.94,
+      "clause": "Demo rule R10 \u2014 retake classification"
+    },
+    {
+      "id": "R11",
+      "topic": "leave",
+      "if": {
+        "intent": "academic_leave",
+        "hasReason": true
+      },
+      "then": {
+        "status": "APPLICATION_REQUIRED",
+        "message": "Prepare a formal academic-leave request with the reason and supporting documents."
+      },
+      "cf": 0.88,
+      "clause": "Demo rule R11 \u2014 academic leave"
+    },
+    {
+      "id": "R12",
+      "topic": "leave",
+      "if": {
+        "intent": "academic_leave",
+        "hasReason": false
+      },
+      "then": {
+        "status": "NEED_INFO",
+        "message": "Please state the reason and intended period of academic leave."
+      },
+      "cf": 0.95,
+      "clause": "Demo rule R12 \u2014 academic leave details"
+    },
+    {
+      "id": "R13",
+      "topic": "credit_transfer",
+      "if": {
+        "intent": "credit_transfer",
+        "hasInstitution": true
+      },
+      "then": {
+        "status": "ASSESSMENT_REQUIRED",
+        "message": "Submit certified transcripts and unit descriptions for an equivalence assessment."
+      },
+      "cf": 0.91,
+      "clause": "Demo rule R13 \u2014 credit transfer assessment"
+    },
+    {
+      "id": "R14",
+      "topic": "credit_transfer",
+      "if": {
+        "intent": "credit_transfer",
+        "hasInstitution": false
+      },
+      "then": {
+        "status": "NEED_INFO",
+        "message": "Please identify the institution where you completed the previous units."
+      },
+      "cf": 0.94,
+      "clause": "Demo rule R14 \u2014 previous institution"
+    },
+    {
+      "id": "R15",
+      "topic": "gpa",
+      "if": {
+        "intent": "progression",
+        "hasGpa": true,
+        "lowGpa": true
+      },
+      "then": {
+        "status": "ACADEMIC_ADVICE",
+        "message": "Your stated GPA may require academic advice or review. Confirm the official progression threshold with your faculty."
+      },
+      "cf": 0.82,
+      "clause": "Demo rule R15 \u2014 progression review"
+    },
+    {
+      "id": "R16",
+      "topic": "gpa",
+      "if": {
+        "intent": "progression",
+        "hasGpa": true,
+        "lowGpa": false
+      },
+      "then": {
+        "status": "CHECK_OTHER_CONDITIONS",
+        "message": "The stated GPA does not trigger the demo low-GPA flag; check all other progression requirements."
+      },
+      "cf": 0.78,
+      "clause": "Demo rule R16 \u2014 progression review"
+    },
+    {
+      "id": "R17",
+      "topic": "marks",
+      "if": {
+        "intent": "marks_query",
+        "hasMark": true
+      },
+      "then": {
+        "status": "RESULT_GUIDANCE",
+        "message": "Compare the mark with the official grading schedule and contact the lecturer if you believe there is an error."
+      },
+      "cf": 0.9,
+      "clause": "Demo rule R17 \u2014 assessment results"
+    },
+    {
+      "id": "R18",
+      "topic": "marks",
+      "if": {
+        "intent": "marks_query",
+        "hasMark": false
+      },
+      "then": {
+        "status": "NEED_INFO",
+        "message": "Please provide the mark or explain whether you are asking how marks are calculated."
+      },
+      "cf": 0.95,
+      "clause": "Demo rule R18 \u2014 marks information"
+    },
+    {
+      "id": "R19",
+      "topic": "fees",
+      "if": {
+        "intent": "fees"
+      },
+      "then": {
+        "status": "FINANCE_OFFICE",
+        "message": "Check your student fee statement and obtain the current fee schedule from the Finance Office."
+      },
+      "cf": 0.93,
+      "clause": "Demo rule R19 \u2014 fee payment"
+    },
+    {
+      "id": "R20",
+      "topic": "deadline",
+      "if": {
+        "intent": "deadline"
+      },
+      "then": {
+        "status": "CHECK_OFFICIAL_NOTICE",
+        "message": "Deadlines change by academic year. Use the latest official academic calendar or Registry notice."
+      },
+      "cf": 0.98,
+      "clause": "Demo rule R20 \u2014 academic calendar"
+    },
+    {
+      "id": "R21",
+      "topic": "deferment",
+      "if": {
+        "intent": "deferment",
+        "hasReason": true
+      },
+      "then": {
+        "status": "APPLICATION_REQUIRED",
+        "message": "Submit a deferment request with supporting evidence and obtain written approval."
+      },
+      "cf": 0.88,
+      "clause": "Demo rule R21 \u2014 deferment"
+    },
+    {
+      "id": "R22",
+      "topic": "deferment",
+      "if": {
+        "intent": "deferment",
+        "hasReason": false
+      },
+      "then": {
+        "status": "NEED_INFO",
+        "message": "Please state the reason for requesting deferment."
+      },
+      "cf": 0.94,
+      "clause": "Demo rule R22 \u2014 deferment details"
+    },
+    {
+      "id": "R23",
+      "topic": "graduation",
+      "if": {
+        "intent": "graduation"
+      },
+      "then": {
+        "status": "AUDIT_REQUIRED",
+        "message": "Request a graduation audit to verify completed units, credit requirements, fees and clearance."
+      },
+      "cf": 0.91,
+      "clause": "Demo rule R23 \u2014 graduation clearance"
+    },
+    {
+      "id": "R24",
+      "topic": "appeal",
+      "if": {
+        "intent": "appeal"
+      },
+      "then": {
+        "status": "FORMAL_APPEAL",
+        "message": "Follow the formal appeal channel and observe the deadline in the current academic regulations."
+      },
+      "cf": 0.9,
+      "clause": "Demo rule R24 \u2014 academic appeal"
+    },
+    {
+      "id": "R25",
+      "topic": "course_info",
+      "if": {
+        "intent": "course_info",
+        "hasCourse": true
+      },
+      "then": {
+        "status": "COURSE_LOOKUP",
+        "message": "Course code detected. Confirm its title, credit hours, prerequisites and semester offering in the approved curriculum."
+      },
+      "cf": 0.86,
+      "clause": "Demo rule R25 \u2014 curriculum lookup"
+    },
+    {
+      "id": "R26",
+      "topic": "registration",
+      "if": {
+        "intent": "registration",
+        "hasCourse": true,
+        "hasMark": true
+      },
+      "then": {
+        "status": "RECORD_CHECK",
+        "message": "A mark was supplied. Verify the official transcript before deciding whether a prerequisite has been satisfied."
+      },
+      "cf": 0.83,
+      "clause": "Demo rule R26 \u2014 transcript verification"
+    }
+  ]
+}

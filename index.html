@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B7 | University Academic Advisor</title>
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<style>
+:root{--navy:#101b35;--blue:#2457a7;--gold:#f2bd55;--paper:#f4f6fb;--ink:#18233a}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header strong{font-size:20px}header span{color:#c9d6f2;font-size:13px}
+main{max-width:1200px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.card{background:white;border-radius:16px;padding:22px;box-shadow:0 8px 28px #14264a12}
+h1{font-size:26px;margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}.muted{color:#69758c;font-size:14px;line-height:1.5}
+textarea{width:100%;min-height:112px;padding:14px;border:1px solid #d8dfeb;border-radius:10px;font:15px inherit;resize:vertical}
+button{border:0;border-radius:10px;padding:12px 17px;background:var(--blue);color:white;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button.secondary{background:#e9eef8;color:#1c376b}.examples{display:flex;flex-wrap:wrap;margin:10px 0}
+.result{border-left:5px solid var(--gold);background:#fff9eb;padding:14px;border-radius:8px;margin-top:16px}
+.badge{display:inline-block;padding:5px 9px;background:#e8efff;color:#214c91;border-radius:20px;font-size:11px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.tile{background:#f4f6fb;padding:12px;border-radius:9px;font-size:13px;overflow-wrap:anywhere}
+#tokens span{display:inline-block;padding:4px 7px;margin:3px;background:#edf1f8;border-radius:5px;font-size:12px}
+.rule{padding:9px 10px;border-bottom:1px solid #edf0f5;font-size:13px}.rule b{color:#2457a7}
+.scene{height:350px;border-radius:12px;overflow:hidden;background:#dce7f7}a-scene{height:350px!important;width:100%}
+.notice{font-size:12px;color:#8b5d16;background:#fff4d9;padding:11px;border-radius:8px;margin-top:14px;line-height:1.5}
+footer{text-align:center;padding:22px;color:#7a8497;font-size:12px}
+@media(max-width:850px){main{grid-template-columns:1fr}.scene{height:300px}}
+</style>
+</head>
+<body>
+<header><strong>🎓 B7 Academic Registry Advisor</strong><span>Karatina University • COM 316 NLP & Expert Systems</span></header>
+<main>
+<section class="card">
+<h1>Ask the Academic Advisor</h1>
+<p class="muted">Ask in plain English, Kiswahili or a mixture. The system extracts course codes, marks, GPA and academic intent, then reasons over its demonstration knowledge base.</p>
+<textarea id="query" placeholder="Example: Can I register for COM 316 if I have not completed COM 215?"></textarea>
+<div class="examples">
+<button class="secondary" data-q="Can I register for COM 316 if I have not completed COM 215?">Prerequisite</button>
+<button class="secondary" data-q="I missed my examination because I was sick. Can I do a special exam?">Special exam</button>
+<button class="secondary" data-q="How do I apply for academic leave?">Academic leave</button>
+<button class="secondary" data-q="I want to transfer credits from another university.">Credit transfer</button>
+<button class="secondary" data-q="When is the registration deadline?">Deadline</button>
+</div>
+<button id="ask">Analyse question</button><button class="secondary" id="clear">Clear</button>
+<div id="answer" class="result" aria-live="polite"><span class="badge">READY</span><p>Submit a question to see the system's decision and reasoning.</p></div>
+<div class="notice"><b>Academic-use notice:</b> This is a student project prototype, not an official University portal. Its policy rules and clause labels are illustrative because the current Karatina University handbook was not supplied. Always confirm decisions with the Academic Registry.</div>
+</section>
+<section class="card">
+<h2>3D Academic Advising Kiosk</h2>
+<p class="muted">The A-Frame scene responds to the selected academic topic. Select a sample query or submit your own.</p>
+<div class="scene">
+<a-scene embedded vr-mode-ui="enabled:false" renderer="antialias:true">
+<a-sky color="#dce7f7"></a-sky><a-plane rotation="-90 0 0" width="18" height="18" color="#d7dfec"></a-plane>
+<a-entity light="type:ambient;intensity:0.8"></a-entity><a-entity light="type:directional;intensity:0.7" position="-2 5 3"></a-entity>
+<a-box position="0 1.1 -2" width="3.3" height="2.1" depth=".22" color="#203b70"></a-box>
+<a-box position="0 1.35 -1.86" width="2.8" height="1.2" depth=".04" color="#f7f9ff"></a-box>
+<a-text id="sceneTitle" value="ACADEMIC ADVISOR" color="#203b70" align="center" width="3.8" position="0 1.55 -1.82"></a-text>
+<a-text id="sceneStatus" value="Awaiting query..." color="#30415f" align="center" width="3.3" position="0 1.15 -1.81"></a-text>
+<a-cylinder position="0 .05 -2" radius=".8" height=".12" color="#a9b7cc"></a-cylinder>
+<a-sphere id="node1" position="-2 1 -3" radius=".28" color="#3c8dca"></a-sphere>
+<a-sphere id="node2" position="2 1.4 -3" radius=".28" color="#e3ad42"></a-sphere>
+<a-sphere id="node3" position="0 2.5 -4" radius=".28" color="#4ba77b"></a-sphere>
+<a-text value="COURSE" position="-2.5 1.4 -3" color="#203b70" width="2"></a-text>
+<a-text value="EXAMS" position="1.6 1.8 -3" color="#203b70" width="2"></a-text>
+<a-text value="REGISTRY" position="-.6 2.9 -4" color="#203b70" width="2"></a-text>
+<a-entity position="0 0 0" rotation="0 0 0"><a-camera position="0 1.7 5" look-controls="enabled:true"></a-camera></a-entity>
+</a-scene></div>
+<h2 style="margin-top:18px">NLP Explainability HUD</h2>
+<div class="grid"><div class="tile"><b>Detected intent</b><div id="intent">—</div></div><div class="tile"><b>Entities</b><div id="entities">—</div></div></div>
+<div class="tile" style="margin-top:10px"><b>Parsed tokens</b><div id="tokens">—</div></div>
+<h2 style="margin-top:18px">Fired rule chain</h2><div id="rules"><p class="muted">Rules will appear here after analysis.</p></div>
+</section>
+</main>
+<footer>COM 316 • Group B • Case Study B7 • Browser-native JavaScript + A-Frame</footer>
+<script src="NLPEngine.js"></script><script src="InferenceEngine.js"></script>
+<script>
+let kb, nlp = new NLPEngine(), engine;
+fetch("kb.json").then(r=>r.json()).then(data=>{kb=data;engine=new InferenceEngine(data);}).catch(()=>{document.getElementById("answer").textContent="Could not load kb.json. Run this project using a local web server.";});
+const $=id=>document.getElementById(id);
+document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{$("query").value=b.dataset.q;analyse();}));
+$("ask").addEventListener("click",analyse);
+$("clear").addEventListener("click",()=>{$("query").value="";$("answer").innerHTML='<span class="badge">READY</span><p>Submit a question to see the system decision.</p>';});
+function analyse(){
+ if(!engine){$("answer").textContent="Knowledge base is loading. Try again.";return;}
+ const text=$("query").value.trim(); if(!text){$("answer").textContent="Please enter a question.";return;}
+ const facts=nlp.extract(text), reasoning=engine.solve(facts), result=reasoning.result;
+ $("intent").textContent=facts.intent.replaceAll("_"," ");
+ $("entities").textContent=[...facts.entities.courses, facts.entities.gpa!==null?"GPA "+facts.entities.gpa:null, facts.entities.mark!==null?"Mark "+facts.entities.mark:null].filter(Boolean).join(", ")||"No named entities detected";
+ $("tokens").innerHTML=facts.tokens.map(t=>"<span>"+escapeHtml(t)+"</span>").join("")||"—";
+ $("answer").innerHTML='<span class="badge">'+escapeHtml(result.status)+'</span><p><b>'+escapeHtml(result.message)+'</b></p><small>Primary rule: '+(reasoning.primary?reasoning.primary.id:"No rule")+' • Certainty factor: '+(reasoning.primary?reasoning.primary.cf:"—")+'</small>';
+ $("rules").innerHTML=reasoning.fired.length?reasoning.fired.map(r=>'<div class="rule"><b>'+r.id+'</b> — '+escapeHtml(r.clause)+' <span style="float:right">CF '+r.cf+'</span><br>'+escapeHtml(r.then.message)+'</div>').join(""):'<p class="muted">No matching rule fired.</p>';
+ $("sceneTitle").setAttribute("value",facts.intent.replaceAll("_"," ").toUpperCase());
+ $("sceneStatus").setAttribute("value",result.status.replaceAll("_"," ")+" • "+(reasoning.primary?reasoning.primary.id:"NO RULE"));
+ const colors={registration:"#3c8dca",special_exam:"#e3ad42",supplementary:"#e3ad42",retake:"#d86b5e",academic_leave:"#8a75bd",credit_transfer:"#4ba77b",progression:"#d86b5e"};
+ $("node1").setAttribute("color",colors[facts.intent]||"#3c8dca");
+ $("node2").setAttribute("color",reasoning.primary?"#4ba77b":"#e3ad42");
+ $("node3").setAttribute("color",result.status==="NOT_ELIGIBLE"?"#d84d4d":"#4ba77b");
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+</script>
+</body></html>
